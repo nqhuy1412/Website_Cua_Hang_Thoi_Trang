@@ -1,0 +1,114 @@
+﻿@using webmvc.Controllers
+@model webmvc.Controllers.MenuHaiCapViewModel
+
+
+@{
+    string currentDanhMuc = ViewBag.CurrentDanhMuc;
+}
+
+<div class="card mt-3 menu-wrapper">
+    <div class="card-header bg-primary text-white text-center fw-bold fs-4">
+        DANH MỤC SẢN PHẨM
+    </div>
+
+    <ul class="list-group list-group-flush list-unstyled">
+        @foreach (var dm in Model.DanhMucs)
+        {
+            string dmTen = dm.TenDM.Trim();
+            string isActive = (currentDanhMuc == dmTen) ? "active-dm-menu" : "";
+
+            <li class="list-group-item fs-5 menu-item-cap1 @isActive" data-dmt-trim="@dmTen">
+
+                <a href="@Url.Action("LocSanPham", "Home", new { danhMuc = dmTen, thuongHieu = Request["thuongHieu"] })"
+                   class="text-decoration-none text-dark d-block fw-bold">
+                    @dmTen
+                </a>
+
+                @if (Model.ThuongHieuTheoDM.ContainsKey(dmTen) && Model.ThuongHieuTheoDM[dmTen].Any())
+                {
+                    <ul class="submenu list-unstyled card shadow-sm">
+                        <li class="submenu-header">Thương hiệu (@dmTen):</li>
+                        @foreach (var th in Model.ThuongHieuTheoDM[dmTen])
+                        {
+                            <li class="submenu-item">
+                                <a href="@Url.Action("LocSanPham", "Home", new { thuongHieu = th.TenTH.Trim(), danhMuc = dmTen })"
+                                   class="text-decoration-none text-dark d-block">
+                                    @th.TenTH
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+</div>
+
+<style>
+    .submenu {
+        display: none;
+        position: absolute;
+        z-index: 1000;
+        min-width: 250px;
+        left: 100%;
+        top: 0;
+        margin-left: 10px;
+        border: 1px solid #ccc;
+        background-color: white;
+        padding: 0;
+    }
+
+    .menu-item-cap1 {
+        position: relative;
+    }
+
+        .menu-item-cap1:hover > .submenu {
+            display: block;
+        }
+
+    .menu-active-fixed > .submenu {
+        display: block !important;
+    }
+/
+    .active-dm-menu {
+        background-color: #cfe2ff !important;
+    }
+
+    .submenu-header {
+        font-weight: bold;
+        padding: 10px 15px;
+        background-color: #f8f9fa;
+        color: #333;
+        border-bottom: 1px solid #eee;
+    }
+
+    .submenu-item a {
+        padding: 10px 15px;
+        color: #000;
+    }
+
+    .submenu-item:hover {
+        background-color: #0d6efd;
+    }
+
+        .submenu-item:hover a {
+            color: white !important;
+        }
+</style>
+
+<script>
+    $(document).ready(function () {
+        const currentDanhMuc = "@ViewBag.CurrentDanhMuc";
+
+        if (currentDanhMuc) {
+            const $activeMenuLi = $('li.menu-item-cap1[data-dmt-trim="' + currentDanhMuc + '"]');
+            $activeMenuLi.addClass('menu-active-fixed');
+        }
+        $(document).click(function (e) {
+            const $menuWrapper = $('.menu-wrapper'); 
+            if (!$menuWrapper.is(e.target) && $menuWrapper.has(e.target).length === 0) {
+                $('li.menu-item-cap1').removeClass('menu-active-fixed');
+            }
+        });
+    });
+</script>

@@ -1,0 +1,57 @@
+﻿@model webmvc.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Xác Nhận Xóa Sản Phẩm";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+<div>
+    <h4>Sản phẩm: @Model.TenSP</h4>
+
+
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.MaSP)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaSP)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TenSP)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.TenSP)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GiaGoc)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.GiaGoc)
+        </dd>
+
+        <dt>
+            Ảnh bìa
+        </dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.AnhBia))
+            {
+                <img src="@Url.Content("~/Content/HINHANH/" + Model.AnhBia)" alt="@Model.TenSP" style="width: 100px; height: auto;" />
+            }
+        </dd>
+    </dl>
+
+    @* Form này sẽ gửi yêu cầu POST đến Action "XoaSanPhamConfirmed"
+        (hoặc "XoaSanPham" nếu bạn dùng [HttpPost, ActionName("XoaSanPham")])
+    *@
+    @using (Html.BeginForm("XoaSanPham", "Home", new { masp = Model.MaSP.Trim() }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            @Html.ActionLink("Quay lại trang quản lý", "QuanLySanPham")
+        </div>
+    }
+</div>

@@ -1,0 +1,101 @@
+﻿@{
+    ViewBag.Title = "YeuThich";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+}
+
+@model List<webmvc.Models.SANPHAM>
+
+<h2 class="text-center mt-4 " style="color:red">Danh mục yêu thích của bạn</h2>
+@if (Model.Count == 0)
+{
+    <p class="text-center text-muted">Chưa có sản phẩm nào trong mục yêu thích.</p>
+}
+else
+{
+    <div class="row g-4 mt-2">
+        @foreach (var sp in Model)
+        {
+            var giam = (sp.GiaGiam != null && sp.GiaGoc > 0)
+    ? Math.Round((decimal)((sp.GiaGoc - sp.GiaGiam) * 100 / sp.GiaGoc))
+    : 0;
+
+    <div class="card h-100 border-0 shadow-sm text-center position-relative">
+
+        <div style="width:100%; height:260px; overflow:hidden; position:relative; display:flex; justify-content:center; align-items:center;">
+            <img src="@Url.Content("~/Content/HINHANH/" + sp.AnhBia)"
+                 alt="@sp.TenSP"
+                 class="img-fluid"
+                 style="max-width:100%; max-height:100%;" />
+
+            @if (giam > 0)
+            {
+                <span class="badge bg-danger position-absolute"
+                      style="top:10px; left:10px; font-size:13px; padding:6px 10px;">
+                    -@giam%
+                </span>
+            }
+
+            @{
+                var dsYeuThich = Session["YeuThich"] as List<string> ?? new List<string>();
+            }
+
+            <div class="position-absolute" style="top:10px; right:10px;">
+                @if (dsYeuThich.Contains(sp.MaSP.Trim()))
+                {
+                    <!-- Đã yêu thích -->
+                <a href="@Url.Action("ThemYeuThich", "Home", new { masp = sp.MaSP.Trim() })" class="btn btn-danger btn-sm rounded-circle me-1" title="Bỏ yêu thích"> <i class="bi bi-heart-fill"></i> </a>
+                }
+                else
+                {
+                    <!-- Chưa yêu thích -->
+                    <a href="@Url.Action("ThemYeuThich", "Home", new { masp = sp.MaSP.Trim() })"
+                       class="btn btn-light btn-sm rounded-circle me-1"
+                       title="Thêm vào yêu thích">
+                        <i class="bi bi-heart"></i>
+                    </a>
+                }
+
+                <!-- Nút giỏ hàng -->
+                <a href="@Url.Action("ThemGioHang", "Home", new { masp = sp.MaSP.Trim() })"
+                   class="btn btn-light btn-sm rounded-circle"
+                   title="Thêm vào giỏ hàng">
+                    <i class="bi bi-cart"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="card-body">
+            <h6 class="text-uppercase text-muted mb-1">@sp.THUONGHIEU.TenTH</h6>
+            <p class="fw-bold mb-2">@sp.TenSP</p>
+
+            <div class="mb-2">
+                @if (sp.GiaGiam != null)
+                {
+                    <span class="fw-bold text-danger">@String.Format("{0:N0}₫", sp.GiaGiam)</span>
+                    <span class="text-muted text-decoration-line-through ms-2" style="font-size:13px;">
+                        @String.Format("{0:N0}₫", sp.GiaGoc)
+                    </span>
+                }
+                else
+                {
+                    <span class="fw-bold">@String.Format("{0:N0}₫", sp.GiaGoc)</span>
+                }
+            </div>
+
+            <a href="@Url.Action("MuaHang", "Home", new { masp = sp.MaSP.Trim() })"
+               class="btn btn-dark btn-sm w-100 mb-2">
+                <i class="bi bi-bag"></i> Mua hàng
+            </a>
+
+            <a href="@Url.Action("XemChiTiet", "Home", new { masp = sp.MaSP.Trim() })"
+               class="btn btn-outline-secondary btn-sm w-100">
+                <i class="bi bi-eye"></i> Xem chi tiết
+            </a>
+        </div>
+    </div>
+}
+    </div>
+}
+

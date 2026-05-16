@@ -1,0 +1,62 @@
+﻿@model webmvc.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "DangKi";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+        <h2 class="text-center mb-4">Đăng kí tài khoản</h2>
+
+        @using (Html.BeginForm("DangKi", "Home", FormMethod.Post, new { @class = "card p-4 shadow-sm" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "Vui lòng kiểm tra lại thông tin:", new { @class = "alert alert-danger" })
+
+            <div class="form-group">
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.HoTen, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.HoTen, new { @class = "form-control", placeholder = "Họ và tên đầy đủ" })
+                @Html.ValidationMessageFor(model => model.HoTen, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DienThoai, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.DienThoai, new { @class = "form-control", placeholder = "Số điện thoại liên hệ" })
+                @Html.ValidationMessageFor(model => model.DienThoai, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DiaChi, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.DiaChi, new { @class = "form-control", placeholder = "Địa chỉ liên hệ" })
+                @Html.ValidationMessageFor(model => model.DiaChi, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.TaiKhoan, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.TaiKhoan, new { @class = "form-control", placeholder = "Tên đăng nhập" })
+                @Html.ValidationMessageFor(model => model.TaiKhoan, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MatKhau, new { @class = "control-label" })
+                @Html.PasswordFor(model => model.MatKhau, new { @class = "form-control", placeholder = "Mật khẩu" })
+                @Html.ValidationMessageFor(model => model.MatKhau, "", new { @class = "text-danger" })
+            </div>
+
+
+            <div class="form-group text-center mt-4">
+                <button type="submit" class="btn btn-success btn-block">
+                    Đăng kí tài khoản
+                </button>
+            </div>
+        }
+
+        <div class="text-center mt-3">
+            @Html.ActionLink("Quay lại trang trước", "Index", "Home", null, new { @class = "text-secondary" })
+        </div>
+    </div>
+</div>

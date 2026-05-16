@@ -1,0 +1,70 @@
+﻿@model IEnumerable<webmvc.Models.SANPHAM>
+
+@{
+    ViewBag.Title = "Quản Lý Sản Phẩm";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+<h2>Quản Lý Sản Phẩm</h2>
+
+<p>
+    @Html.ActionLink("Thêm Sản Phẩm Mới", "ThemMoiSanPham", null, new { @class = "btn btn-success" })
+</p>
+<table class="table table-bordered table-striped">
+    <tr style="background-color: #f8f9fa;">
+        <th>Tên Sản Phẩm</th>
+        <th>Giá Gốc</th>
+        <th>Giá Giảm</th>
+        <th>Thương Hiệu</th>
+        <th>Danh Mục</th>
+        <th>Mô Tả</th>
+        <th>Hành Động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaSP)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSP)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GiaGoc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GiaGiam)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaTH)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaDM)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MoTa)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.AnhBia))
+                {
+                    <img src="@Url.Content("~/Content/HINHANH/" + item.AnhBia)"
+                         alt="@item.TenSP"
+                         style="width: 100px; height: auto;" />
+                }
+                else
+                {
+                    <span>Không có ảnh</span>
+                }
+            </td>
+            <td>
+                @if (Session["VaiTro"] != null && Session["VaiTro"].ToString() == "Admin")
+                {
+                    @Html.ActionLink("Sửa", "SuaSanPham", new { masp = item.MaSP.Trim() }, new { @class = "btn btn-warning btn-sm me-2" })
+                    @Html.ActionLink("Xóa", "XoaSanPham", new { masp = item.MaSP.Trim() }, new { @class = "btn btn-danger btn-sm" })
+                }
+            </td>
+        </tr>
+    }
+
+</table>

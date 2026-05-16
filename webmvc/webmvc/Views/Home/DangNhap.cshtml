@@ -1,0 +1,58 @@
+﻿@model webmvc.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4">
+        <h2 class="text-center mb-4">Đăng nhập</h2>
+
+        @using (Html.BeginForm("DangNhap", "Home", FormMethod.Post, new { @class = "card p-4 shadow-sm" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            @* Hiển thị thông báo lỗi từ Controller *@
+            if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @ViewBag.ThongBao
+                </div>
+            }
+
+            @* Hiển thị thông báo thành công từ TempData *@
+            if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success text-center">
+                    @TempData["ThongBao"]
+                </div>
+            }
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.TaiKhoan, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.TaiKhoan, new { @class = "form-control", placeholder = "Nhập tài khoản" })
+                @Html.ValidationMessageFor(model => model.TaiKhoan, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MatKhau, new { @class = "control-label" })
+                @Html.PasswordFor(model => model.MatKhau, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                @Html.ValidationMessageFor(model => model.MatKhau, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-block">
+                    Đăng nhập
+                </button>
+            </div>
+        }
+
+        <div class="text-center mt-3">
+            @Html.ActionLink("Quay lại trang chủ", "Index", "Home", null, new { @class = "text-secondary" })
+        </div>
+
+    </div>
+</div>

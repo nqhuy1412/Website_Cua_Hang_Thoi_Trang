@@ -1,0 +1,84 @@
+﻿@model webmvc.Models.SANPHAM
+
+
+@{
+    ViewBag.Title = "Mua Hàng";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+    var kh = ViewBag.KhachHang as webmvc.Models.KHACHHANG;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 text-primary">🛒 Mua sản phẩm</h2>
+
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["ThongBao"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-5 text-center">
+            <img src="~/Content/HINHANH/@Model.AnhBia" class="img-fluid rounded shadow-sm" />
+        </div>
+
+        <div class="col-md-7">
+            <h4>@Model.TenSP</h4>
+            <p><strong>Đơn giá: </strong>@String.Format("{0:N0}₫", Model.GiaGiam ?? Model.GiaGoc)</p>
+            <hr />
+
+            @using (Html.BeginForm("MuaHang", "Home", FormMethod.Post))
+            {
+                @Html.Hidden("masp", Model.MaSP)
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tên khách hàng:</label>
+                    <input type="text" class="form-control w-75" value="@kh.HoTen" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số điện thoại:</label>
+                    <input type="text" name="sdt" class="form-control w-75" value="@kh.DienThoai" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Địa chỉ:</label>
+                    <input type="text" name="diachi" class="form-control w-75" value="@kh.DiaChi" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Chọn size:</label>
+                    @Html.DropDownList("size", (SelectList)ViewBag.DanhSachSize, "Chọn size", new { @class = "form-select w-50" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số lượng:</label>
+                    <input type="number" name="soluong" id="soluong" value="1" min="1" class="form-control w-25" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tổng tiền:</label>
+                    <input type="text" id="tongtien" class="form-control w-50" readonly />
+                </div>
+
+                <button type="submit" class="btn btn-dark px-4">
+                    <i class="bi bi-bag-check"></i> Xác nhận mua
+                </button>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary ms-2">Quay lại</a>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    const donGia = @((Model.GiaGiam ?? Model.GiaGoc));
+    const inputSL = document.getElementById("soluong");
+    const tongTien = document.getElementById("tongtien");
+    
+
+    function capNhatTong() {
+        const sl = parseInt(inputSL.value) || 1;
+        tongTien.value = (donGia * sl).toLocaleString('vi-VN') + " ₫";
+    }
+
+    inputSL.addEventListener("input", capNhatTong);
+    capNhatTong();
+</script>

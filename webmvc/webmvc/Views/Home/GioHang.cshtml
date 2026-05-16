@@ -1,0 +1,113 @@
+﻿@model List<webmvc.Models.SANPHAM>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+<h2 class="text-center mt-4" style="color: #1731c1">Giỏ hàng của bạn 🛒</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-center text-muted">Chưa có sản phẩm nào trong giỏ hàng.</p>
+}
+else
+{
+    <form method="post" action="/Home/ThaoTacGioHang">
+        <div class="row g-4 mt-2">
+            @foreach (var sp in Model)
+            {
+                <div class="col-md-3 text-center border p-3 rounded">
+                    <input type="checkbox" name="chon" value="@sp.MaSP" /> <br />
+                    <img src="~/Content/HINHANH/@sp.AnhBia" width="200" height="200" /><br />
+                    <strong>@sp.TenSP</strong><br />
+                    <span class="text-danger fw-bold">
+                        @String.Format("{0:N0}₫", sp.GiaGiam ?? sp.GiaGoc)
+                    </span>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" name="action" value="tinhTong" class="btn btn-danger px-4">Tính tổng</button>
+            <button type="submit" name="action" value="muaHang" class="btn btn-success px-4">Mua hàng</button>
+        </div>
+    </form>
+
+    if (ViewBag.HanhDong == "tinhTong" && ViewBag.Tong != null)
+    {
+        <div class="mt-4 text-center">
+            <h3 class="text-success">Tổng thành tiền: @String.Format("{0:N0}₫", ViewBag.Tong)</h3>
+        </div>
+    }
+
+    if (ViewBag.HanhDong == "muaHang" && ViewBag.DaChon != null)
+    {
+        <<div class="mt-5 border-top pt-4">
+
+            <h3 class="text-center text-success mb-4">Thông tin giao hàng</h3>
+
+            <div class="row">
+                <!-- Cột trái: Danh sách sản phẩm -->
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Sản phẩm đã chọn:</h5>
+
+                    @foreach (var sp in ViewBag.DaChon as List<webmvc.Models.SANPHAM>)
+                    {
+                        <div class="d-flex border rounded p-2 mb-2 align-items-center">
+                            <img src="~/Content/HINHANH/@sp.AnhBia" width="80" class="rounded" />
+
+                            <div class="ms-3">
+                                <div class="fw-bold">@sp.TenSP</div>
+                                <div class="text-danger">@String.Format("{0:N0}₫", sp.GiaGiam ?? sp.GiaGoc)</div>
+                            </div>
+                        </div>
+                    }
+
+                    <hr />
+                    <p>Tạm tính: <b>@ViewBag.TamTinh.ToString("N0")₫</b></p>
+                    <p>Phí vận chuyển: <b>@ViewBag.PhiShip.ToString("N0")₫</b></p>
+
+                    <h4 class="text-primary">
+                        Tổng cộng:
+                        <b>@ViewBag.TongCong.ToString("N0")₫</b>
+                    </h4>
+                </div>
+
+                <!-- Cột phải: Form giao hàng -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+
+                            <h5 class="fw-bold mb-3">Điền thông tin người nhận</h5>
+
+                            <form method="post" action="/Home/XacNhanMua">
+
+                                <label class="form-label">Tên người nhận</label>
+                                <input type="text" name="HoTen" class="form-control mb-2" required />
+
+                                <label class="form-label">Số điện thoại</label>
+                                <input type="text" name="SDT" class="form-control mb-2" required />
+
+                                <label class="form-label">Địa chỉ nhận hàng</label>
+                                <textarea name="DiaChi" class="form-control mb-3" rows="3" required></textarea>
+
+                                <!-- gửi mã sản phẩm -->
+                                @foreach (var sp in ViewBag.DaChon as List<webmvc.Models.SANPHAM>)
+                                {
+                                    <input type="hidden" name="chon" value="@sp.MaSP" />
+                                }
+
+                                <button type="submit" class="btn btn-success w-100 py-2">
+                                    Xác nhận đặt hàng
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+}

@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "Sản phẩm Giovanni";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+}
+
+@using webmvc.Models;
+@model IEnumerable<SANPHAM>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 fw-bold" style="color: #1731c1">SẢN PHẨM ORANGE OUTLET</h2>
+
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["ThongBao"]</div>
+    }
+
+    <div class="row g-4">
+        @foreach (var sp in Model)
+        {
+            var giam = (sp.GiaGiam != null && sp.GiaGoc > 0)
+                ? Math.Round((decimal)((sp.GiaGoc - sp.GiaGiam) * 100 / sp.GiaGoc))
+                : 0;
+
+            <div class="col-6 col-md-3 d-flex">
+                <div class="card product-card flex-fill border-0 shadow-sm text-center position-relative">
+
+                    <div class="product-img">
+                        <img src="@Url.Content("~/Content/HINHANH/" + sp.AnhBia)"
+                             alt="@sp.TenSP"
+                             class="img-fluid" />
+
+                        @if (giam > 0)
+                        {
+                            <span class="badge bg-danger position-absolute discount-badge">
+                                -@giam%
+                            </span>
+                        }
+
+                        <div class="position-absolute top-icons">
+                            <a href="@Url.Action("ThemYeuThich", "Home", new { masp = sp.MaSP.Trim() })"
+                               class="btn btn-light btn-sm rounded-circle me-1"
+                               title="Thêm vào yêu thích">
+                                <i class="bi bi-heart"></i>
+                            </a>
+                            <a href="@Url.Action("ThemGioHang", "Home", new { masp = sp.MaSP.Trim() })"
+                               class="btn btn-light btn-sm rounded-circle"
+                               title="Thêm vào giỏ hàng">
+                                <i class="bi bi-cart"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h6 class="text-uppercase text-muted mb-1">@sp.THUONGHIEU.TenTH</h6>
+                            <p class="fw-bold mb-2 text-truncate" title="@sp.TenSP">@sp.TenSP</p>
+
+                            <div class="mb-2">
+                                @if (sp.GiaGiam != null)
+                                {
+                                    <span class="fw-bold text-danger">@String.Format("{0:N0}₫", sp.GiaGiam)</span>
+                                    <span class="text-muted text-decoration-line-through ms-2" style="font-size:13px;">
+                                        @String.Format("{0:N0}₫", sp.GiaGoc)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="fw-bold">@String.Format("{0:N0}₫", sp.GiaGoc)</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column align-items-center gap-2 mt-auto">
+                            <a href="@Url.Action("MuaHang", "Home", new { masp = sp.MaSP.Trim() })"
+                               class="btn btn-dark btn-sm action-btn">
+                                <i class="bi bi-bag"></i> Mua hàng
+                            </a>
+
+                            <a href="@Url.Action("XemChiTiet", "Home", new { masp = sp.MaSP.Trim() })"
+                               class="btn btn-outline-secondary btn-sm action-btn">
+                                <i class="bi bi-eye"></i> Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 460px; 
+        transition: transform 0.2s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .product-img {
+        width: 100%;
+        height: 240px; 
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .discount-badge {
+        top: 10px;
+        left: 10px;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .top-icons {
+        top: 10px;
+        right: 10px;
+    }
+
+    .action-btn {
+        width: 150px; 
+        text-align: center;
+        font-weight: 500;
+    }
+
+        .action-btn i {
+            margin-right: 5px;
+        }
+
+    .text-truncate {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>

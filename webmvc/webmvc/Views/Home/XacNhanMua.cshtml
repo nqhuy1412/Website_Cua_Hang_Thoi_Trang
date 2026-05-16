@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Xác nhận mua hàng";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+}
+
+@model List<webmvc.Models.SANPHAM>
+
+<div class="container mt-5">
+    <h2 class="text-center text-success fw-bold mb-4">
+        @ViewBag.ThongBao
+    </h2>
+
+    @if (ViewBag.DaMua != null)
+    {
+        var ds = ViewBag.DaMua as List<webmvc.Models.SANPHAM>;
+        decimal tong = ds.Sum(sp => (sp.GiaGiam ?? sp.GiaGoc) ?? 0);
+
+
+        <h4 class="text-center text-primary mb-3">Các sản phẩm bạn đã mua:</h4>
+
+        <div class="row g-4 justify-content-center">
+            @foreach (var sp in ds)
+            {
+                <div class="col-md-3 text-center border p-3 rounded shadow-sm">
+                    <img src="~/Content/HINHANH/@sp.AnhBia"
+                         alt="@sp.TenSP" width="180" height="180"
+                         class="rounded mb-2" />
+                    <h6 class="fw-bold">@sp.TenSP</h6>
+                    <p class="text-danger fw-semibold">
+                        @String.Format("{0:N0}₫", sp.GiaGiam ?? sp.GiaGoc)
+                    </p>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <h3 class="text-success fw-bold">
+                Tổng thanh toán: @String.Format("{0:N0}₫", tong)
+            </h3>
+        </div>
+    }
+    else
+    {
+        <p class="text-center text-muted">Không có sản phẩm nào được mua.</p>
+    }
+
+    <div class="text-center mt-5">
+        <a href="/Home/Index" class="btn btn-primary px-5 py-2">
+            Quay lại trang chủ
+        </a>
+    </div>
+</div>

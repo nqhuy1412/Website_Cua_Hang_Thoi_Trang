@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="dba302f5319c438ea00e3c019d40f588" Name="Diagram1">
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.ADMIN" Width="1.5" PointX="0.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.BIENTHE" Width="1.5" PointX="5.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.CHITIETDONHANG" Width="1.5" PointX="10.5" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.DANHMUC" Width="1.5" PointX="0.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.DONHANG" Width="1.5" PointX="8.25" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.KHACHHANG" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.SANPHAM" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DO_AN_GIOVANNIModel.THUONGHIEU" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__BIENTHE__MaSP__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__CHITIETDO__MaDon__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__SANPHAM__MaDM__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__DONHANG__MaKH__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__DONHANG__MaSP__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="DO_AN_GIOVANNIModel.FK__SANPHAM__MaTH__3B75D760" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

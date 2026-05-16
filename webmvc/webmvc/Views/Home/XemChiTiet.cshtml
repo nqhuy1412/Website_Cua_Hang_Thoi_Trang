@@ -1,0 +1,98 @@
+﻿@{
+    ViewBag.Title = "XemChiTiet";
+    Layout = "~/Views/_Layout_DoAnLTWeb.cshtml";
+    List<SANPHAM> lstSPTH = ViewBag.th as List<SANPHAM>;
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+}
+
+@using webmvc.Models;
+@model SANPHAM
+
+<h2>Xem chi tiết sản phẩm</h2>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-4">
+            <img src="@Url.Content("~/Content/HINHANH/" + Model.AnhBia)"
+                 alt="@Model.TenSP"
+                 class="img-fluid"
+                 style="max-width:100%; max-height:100%;" />
+        </div>
+        <div class="col-8">
+            <p>
+                <span style="font-size:18px">Mã sản phẩm: <b style=" font-size:20px">@Model.MaSP</b></span>
+                <br />
+                <b>Tên sản phẩm: <span style="color:#1731c1; font-size:25px">@Model.TenSP</span></b>
+                <h4>Giá gốc: <b style="color:#e9a124">@Model.GiaGoc</b></h4>
+                <h4>Giảm giá: <b style="color:gray">@Model.GiaGiam</b></h4>
+                <h4 style="color:green">Mô tả: <span style="color:black">@Model.MoTa</span></h4>
+            </p>
+          
+                <a class="btn btn-primary text-white" style="width:100%; margin-bottom:10px" href="/Home/ThemGioHang/?masp=@Model.MaSP">Thêm Giỏ Hàng</a>
+                <a href="/Home/MuaHang/?masp=@Model.MaSP" class="btn btn-dark" style="width: 100%; margin-bottom: 10px">
+                    <i class="bi bi-bag"></i> Mua Ngay
+                </a>
+            
+        </div>
+    </div>
+    <h2 class="bg-body-tertiary  text-white" style="background-color: #193D87">Các sản phẩm cùng thương hiệu</h2>
+    <div class="row">
+        @foreach (SANPHAM sp in lstSPTH)
+        {
+            var giam = (sp.GiaGiam != null && sp.GiaGoc > 0)
+            ? Math.Round((decimal)((sp.GiaGoc - sp.GiaGiam) * 100 / sp.GiaGoc))
+            : 0;
+
+            <div class="col-6 col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center position-relative">
+
+                    <div style="width:100%; height:260px; overflow:hidden; position:relative; display:flex; justify-content:center; align-items:center;">
+                        <img src="@Url.Content("~/Content/HINHANH/" + sp.AnhBia)"
+                             alt="@sp.TenSP"
+                             class="img-fluid"
+                             style="max-width:100%; max-height:100%;" />
+
+                        @if (giam > 0)
+                        {
+                            <span class="badge bg-danger position-absolute"
+                                  style="top:10px; left:10px; font-size:13px; padding:6px 10px;">
+                                -@giam%
+                            </span>
+                        }
+                    </div>
+
+
+                    <div class="card-body">
+                        <h6 class="text-uppercase text-muted mb-1">@sp.THUONGHIEU.TenTH</h6>
+                        <p class="fw-bold mb-2">@sp.TenSP</p>
+
+                        <div class="mb-2">
+                            @if (sp.GiaGiam != null)
+                            {
+                                <span class="fw-bold text-danger">@String.Format("{0:N0}₫", sp.GiaGiam)</span>
+                                <span class="text-muted text-decoration-line-through ms-2" style="font-size:13px;">
+                                    @String.Format("{0:N0}₫", sp.GiaGoc)
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="fw-bold">@String.Format("{0:N0}₫", sp.GiaGoc)</span>
+                            }
+                        </div>
+
+                        <button class="btn btn-dark btn-sm px-3">
+                            <i class="bi bi-bag"></i> Mua hàng
+                        </button>
+
+                        <a href="@Url.Action("XemChiTiet", "Home", new { masp = sp.MaSP.Trim() })"
+                           class="btn btn-outline-secondary btn-sm px-3 mt-2">
+                            <i class="bi bi-eye"></i> Xem chi tiết
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
